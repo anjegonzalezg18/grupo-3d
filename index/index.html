@@ -1,0 +1,123 @@
+ <html>
+
+  <head>
+
+    <title>Community Components Example</title>
+
+    <meta name="description" content="Community Components Example">
+
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+
+    <script src="https://unpkg.com/@c-frame/aframe-particle-system-component@1.2.x/dist/aframe-particle-system-component.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/aframe-simple-sun-sky@^1.2.2/simple-sun-sky.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.0/dist/aframe-extras.min.js"></script>
+
+  </head>
+
+  <body>
+
+    <a-scene>
+
+      <a-assets>
+
+        <a-asset-item id="mi-objeto-obj" src="img/FinalBaseMesh.obj"></a-asset-item>
+
+        <a-asset-item id="objeto-cesar-obj" src="img/kurt (1).obj"></a-asset-item>
+
+        <a-asset-item id="objeto-cesar-mtl" src="img/kurt (1).mtl"></a-asset-item>
+        <a-asset-item id="sergio-objeto-mtl" src="img/10602_Rubber_Duck_v1_L3.mtl"></a-asset-item>
+
+        <a-asset-item id="sergio-objeto-obj" src="img/10602_Rubber_Duck_v1_L3.obj"></a-asset-item>
+
+        <a-asset-item id="objeto-dilan-mtl" src="img/11706_stuffed_animal_L2 (1).mtl"></a-asset-item>
+        <a-asset-item id="objeto-dilan-obj" src="img/11706_stuffed_animal_L2.obj"></a-asset-item>
+
+
+
+      </a-assets>
+
+      <a-entity id="rain" particle-system="preset: rain; color: #24CAFF; particleCount: 5000"></a-entity>
+
+      <a-entity id="sphere" geometry="primitive: sphere"
+
+                material="color: #EFEFEF; shader: flat"
+
+                position="0 0.15 -5"
+
+                light="type: point; intensity: 5"
+
+                animation="property: position; easing: easeInOutQuad; dir: alternate; dur: 1000; to: 0 -0.10 -5; loop: true"></a-entity>
+
+      <a-obj-model 
+
+        src="#mi-objeto-obj" 
+
+        mtl="#mi-objeto-mtl"
+
+        position="0 1 -4" 
+
+        rotation="0 45 0" 
+
+        scale="1 1 1">
+
+      </a-obj-model>
+
+      <a-obj-model 
+
+        src="#objeto-cesar-obj" 
+
+        mtl="#objeto-cesar-mtl"
+
+        position="4 1 -4" 
+
+        rotation="4 45 0" 
+
+        scale="1 1 1">
+
+      </a-obj-model>
+      <a-obj-model 
+
+        src="#sergio-objeto-obj" 
+
+        mtl="#sergio-objeto-mtl"
+
+        position="-4 1 -4" 
+
+        rotation="-4 45 0" 
+
+        scale="1 1 1">
+
+      </a-obj-model>
+      <a-obj-model 
+
+        src="objeto-dilan-obj" 
+
+        mtl="#objeto-dilan-mtl"
+
+        position="8 1 -4" 
+
+        rotation="8 45 0" 
+
+        scale="1 1 1">
+
+      </a-obj-model>
+
+
+      <a-entity id="ocean" ocean="density: 20; width: 50; depth: 50; speed: 4"
+
+                material="color: #9CE3F9; opacity: 0.75; metalness: 0; roughness: 1"
+
+                rotation="-90 0 0"></a-entity>
+
+      <a-simple-sun-sky sun-position="1 0.4 0"></a-simple-sun-sky>
+
+      <a-entity id="light" light="type: ambient; color: #888"></a-entity>
+
+    </a-scene>
+
+  </body>
+
+</html>
+
